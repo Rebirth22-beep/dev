@@ -1,0 +1,109 @@
+/* Al-Ghani ERP - global styles and design tokens.
+ *
+ * Tailwind CSS v4 picks up tokens declared inside @theme.
+ * Tokens live here, not inside page files. Pages must use the
+ * Tailwind utility classes generated from these tokens, not raw
+ * hex colors.
+ *
+ * Token rule (docs/14, docs/22):
+ *   - Color, spacing, font, radius, shadow, density, motion
+ *     duration are all tokens.
+ *   - The dark theme overrides the same token names.
+ *   - The shop, accounting, and enterprise UX modes share the
+ *     same tokens but apply different density values.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-primary: oklch(0.55 0.13 240);
+  --color-primary-foreground: oklch(0.985 0 0);
+  --color-accent: oklch(0.65 0.14 160);
+
+  /* Surfaces */
+  --color-surface: oklch(0.99 0 0);
+  --color-surface-muted: oklch(0.97 0 0);
+  --color-surface-elevated: oklch(1 0 0);
+  --color-foreground: oklch(0.18 0.02 240);
+  --color-muted-foreground: oklch(0.45 0.02 240);
+  --color-border: oklch(0.92 0.01 240);
+
+  /* Status */
+  --color-success: oklch(0.65 0.14 150);
+  --color-warning: oklch(0.78 0.15 80);
+  --color-danger: oklch(0.62 0.21 25);
+  --color-info: oklch(0.65 0.13 230);
+
+  /* Spacing scale - keep small values handy for dense ERP layouts */
+  --spacing: 0.25rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Density - row heights */
+  --table-row-height-comfortable: 2.75rem;
+  --table-row-height-compact: 2.25rem;
+  --table-row-height-ultra: 1.875rem;
+
+  /* Sidebar */
+  --sidebar-width-expanded: 16rem;
+  --sidebar-width-collapsed: 4rem;
+
+  /* Motion duration */
+  --motion-duration-fast: 120ms;
+  --motion-duration-medium: 200ms;
+  --motion-duration-slow: 320ms;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Dark theme tokens. Activated by adding the "dark" class on <html>. */
+.dark {
+  --color-surface: oklch(0.18 0.02 240);
+  --color-surface-muted: oklch(0.22 0.02 240);
+  --color-surface-elevated: oklch(0.24 0.02 240);
+  --color-foreground: oklch(0.95 0 0);
+  --color-muted-foreground: oklch(0.7 0.02 240);
+  --color-border: oklch(0.28 0.02 240);
+}
+
+/* Reduced motion: respect user preference (docs/27, docs/28). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Tabular numbers for money and quantity columns (docs/14). */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring used by Radix primitives wrappers. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}

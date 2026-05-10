@@ -1,0 +1,64 @@
+# Local development stack for Al-Ghani ERP.
+#
+# This compose file is intentionally minimal:
+#   - PostgreSQL 18 - the canonical database.
+#   - Redis 8       - cache and queues.
+#
+# The Laravel backend and Vite frontend run on the host (npm run dev,
+# php artisan serve) for fast iteration. Once R1 stabilises, php-fpm
+# and nginx services move into this file too. See docs/10 for the
+# production compose plan.
+#
+# Quick start (Windows PowerShell):
+#   docker compose up -d            # start postgres + redis in background
+#   docker compose ps               # show service status
+#   docker compose logs -f postgres # follow postgres logs
+#   docker compose down             # stop and remove containers (keeps data)
+#   docker compose down -v          # also wipe data volumes (destructive)
+
+name: al-ghani-erp
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: al-ghani-erp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-al_ghani}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-al_ghani_local}
+      POSTGRES_DB: ${POSTGRES_DB:-al_ghani_erp}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Postgres 18+ expects the mount at /var/lib/postgresql (not /data).
+      # The image then places versioned data inside /var/lib/postgresql/18/...
+      # See https://github.com/docker-library/postgres/pull/1259
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-al_ghani} -d ${POSTGRES_DB:-al_ghani_erp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    container_name: al-ghani-erp-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+      - ./docker/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+    name: al-ghani-erp-postgres-data
+  redis-data:
+    name: al-ghani-erp-redis-data

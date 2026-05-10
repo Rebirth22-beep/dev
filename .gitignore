@@ -1,0 +1,80 @@
+# Al-Ghani ERP - root .gitignore.
+# Rule (SKILL.md, docs/29): never commit secrets, dependency caches,
+# build output, logs, backups, or customer exports.
+
+# ---- Environment files (never commit real values) ----
+.env
+.env.*
+!.env.example
+
+# ---- Backend (Laravel) ----
+backend/vendor/
+backend/storage/*.key
+backend/storage/logs/
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/storage/framework/testing/
+backend/bootstrap/cache/
+backend/.phpunit.result.cache
+backend/.phpunit.cache/
+backend/storage/app/public/*
+!backend/storage/app/public/.gitkeep
+
+# ---- Frontend (React/Vite) ----
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# ---- OS and editor noise ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*.suo
+*.user
+
+# ---- Logs ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- Backups, dumps, and customer exports (NEVER commit) ----
+backups/
+*.bak
+*.dump
+*.sql
+!docker/postgres/init.sql
+exports/
+customer-exports/
+
+# ---- Private keys and certs ----
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+
+# ---- Docker local volumes if mounted in tree ----
+docker/postgres/data/
+docker/redis/data/
+
+# ---- Cache and temporary files ----
+.cache/
+.tmp/
+.tmp.*
+.parcel-cache/
+
+# ---- Coverage ----
+coverage/
+.nyc_output/

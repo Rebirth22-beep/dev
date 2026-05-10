@@ -1,0 +1,54 @@
+/* Al-Ghani ERP - print and PDF styles.
+ *
+ * Rule (docs/14, docs/27):
+ *   - Print output must remain readable in grayscale.
+ *   - Animation must not appear in print.
+ *   - Charts in print must include labels and legends.
+ *   - Page breaks should not split table rows in half.
+ */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hide app chrome from prints. Pages opt into print by adding
+   * the "print-area" class on the wrapper they want to print.
+   */
+  nav,
+  aside,
+  header.app-topbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  /* Disable motion-driven transitions on printed pages. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
